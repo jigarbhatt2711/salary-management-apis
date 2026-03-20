@@ -41,4 +41,19 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # RSpec for testing
+  gem "rspec-rails", "~> 6.0"
+
+  # for model validations
+  gem "shoulda-matchers", "~> 6.2", require: false
+
+  # Optional: factory bot for test data
+  gem "factory_bot_rails"
+
+  # Optional: database cleaner (if you need transaction cleaning)
+  gem "database_cleaner-active_record"
+
+  # for create sample/test data
+  gem "faker", "~> 3.2"
 end
