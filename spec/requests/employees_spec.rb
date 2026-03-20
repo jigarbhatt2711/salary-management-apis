@@ -66,7 +66,7 @@ RSpec.describe "Employees API", type: :request do
       before { post "/employees", params: { employee: { full_name: "" } } }
 
       it "returns status code 422" do
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end
