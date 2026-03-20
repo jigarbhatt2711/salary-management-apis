@@ -1,5 +1,5 @@
 class EmployeesController < ApplicationController
-  before_action :set_employee, only: [ :show, :update, :destroy ]
+  before_action :set_employee, only: [ :show, :update, :destroy, :salary ]
 
   def index
     render json: Employee.all
@@ -29,6 +29,28 @@ class EmployeesController < ApplicationController
   def destroy
     @employee.destroy
     head :no_content
+  end
+
+  def salary
+    gross = @employee.salary
+    deductions = case @employee.country
+    when "India"
+      (gross * 0.10).round(2)
+    when "United States"
+      (gross * 0.12).round(2)
+    else
+      0
+    end
+    net_salary = (gross - deductions).round(2)
+
+    render json: {
+      employee_id: @employee.id,
+      full_name: @employee.full_name,
+      country: @employee.country,
+      gross_salary: gross,
+      deductions: deductions,
+      net_salary: net_salary
+    }
   end
 
   private
