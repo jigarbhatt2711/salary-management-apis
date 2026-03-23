@@ -46,7 +46,7 @@ group :development, :test do
   gem "rspec-rails", "~> 6.0"
 
   # for model validations
-  gem "shoulda-matchers", "~> 6.2", require: false
+  gem "shoulda-matchers", "~> 7.0", require: false
 
   # Optional: factory bot for test data
   gem "factory_bot_rails"
