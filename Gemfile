@@ -55,5 +55,5 @@ group :development, :test do
   gem "database_cleaner-active_record"
 
   # for create sample/test data
-  gem "faker", "~> 3.2"
+  gem "faker", "~> 3.7"
 end
